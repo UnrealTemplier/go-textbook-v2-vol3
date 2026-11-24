@@ -1,0 +1,67 @@
+syntax = "proto3";
+
+package orderstream.v1;
+
+option go_package = "github.com/UnrealTemplier/go-textbook-v2-vol3/project/gen/orderstream/v1;orderstreamv1";
+
+import "google/protobuf/timestamp.proto";
+
+enum OrderStatus {
+  ORDER_STATUS_UNSPECIFIED = 0;
+  ORDER_STATUS_PENDING = 1;
+  ORDER_STATUS_RESERVED = 2;
+  ORDER_STATUS_PAID = 3;
+  ORDER_STATUS_DISPATCHED = 4;
+  ORDER_STATUS_CANCELLED = 5;
+}
+
+message OrderItem {
+  string sku = 1;
+  int32 quantity = 2;
+  int64 price_minor = 3;
+}
+
+message CreateOrderRequest {
+  string idempotency_key = 1;
+  string customer_id = 2;
+  string currency = 3;
+  repeated OrderItem items = 4;
+}
+
+message CreateOrderResponse {
+  string order_id = 1;
+  OrderStatus status = 2;
+  int64 total_minor = 3;
+}
+
+message GetOrderRequest {
+  string order_id = 1;
+}
+
+message GetOrderResponse {
+  string order_id = 1;
+  string customer_id = 2;
+  OrderStatus status = 3;
+  int64 total_minor = 4;
+  string currency = 5;
+  int32 version = 6;
+  google.protobuf.Timestamp created_at = 7;
+}
+
+message WatchOrderEventsRequest {
+  string order_id = 1;
+}
+
+message OrderEvent {
+  string event_id = 1;
+  string order_id = 2;
+  OrderStatus status = 3;
+  string note = 4;
+  google.protobuf.Timestamp occurred_at = 5;
+}
+
+service OrderService {
+  rpc CreateOrder(CreateOrderRequest) returns (CreateOrderResponse);
+  rpc GetOrder(GetOrderRequest) returns (GetOrderResponse);
+  rpc WatchOrderEvents(WatchOrderEventsRequest) returns (stream OrderEvent);
+}

@@ -1,0 +1,31 @@
+version: "2"
+
+linters:
+  default: none
+  enable:
+    - errcheck
+    - govet
+    - ineffassign
+    - staticcheck
+    - unused
+    - gocritic
+    - revive
+    - bodyclose
+    - contextcheck
+    - errorlint
+  settings:
+    errcheck:
+      check-type-assertions: true
+      check-blank: true
+    govet:
+      enable-all: true
+    revive:
+      rules:
+        - name: exported
+          disabled: false
+        - name: context-as-argument
+          disabled: false
+
+issues:
+  max-issues-per-linter: 0
+  max-same-issues: 0
