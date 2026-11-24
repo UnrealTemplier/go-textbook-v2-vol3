@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="460" viewBox="0 0 1040 460">
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#e2e8f0" stroke-width="0.7"/>
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#1e293b"/>
+    </marker>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#0369a1"/>
+    </marker>
+    <marker id="arrowOrange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#c2410c"/>
+    </marker>
+  </defs>
+  <style>
+    .bg { fill: #fcfaf5; }
+    .frame { fill: none; stroke: #1e293b; stroke-width: 2; }
+    .box { fill: #ffffff; stroke: #1e293b; stroke-width: 1.8; }
+    .box-accent { fill: #f0f9ff; stroke: #0369a1; stroke-width: 2; }
+    .box-warm { fill: #fff7ed; stroke: #c2410c; stroke-width: 2; }
+    .box-dark { fill: #f1f5f9; stroke: #334155; stroke-width: 1.8; }
+    .line { fill: none; stroke: #1e293b; stroke-width: 2; }
+    .line-blue { fill: none; stroke: #0369a1; stroke-width: 2.2; }
+    .line-orange { fill: none; stroke: #c2410c; stroke-width: 2.2; }
+    .line-dash { fill: none; stroke: #64748b; stroke-width: 1.6; stroke-dasharray: 6 4; }
+    .h1 { font-family: "JetBrains Mono", "Fira Code", monospace; font-size: 18px; font-weight: 700; fill: #0f172a; }
+    .sub { font-family: "Inter", "IBM Plex Sans", sans-serif; font-size: 13px; fill: #334155; }
+    .mono { font-family: "JetBrains Mono", "Fira Code", monospace; font-size: 13px; fill: #0f172a; }
+    .mono-sm { font-family: "JetBrains Mono", "Fira Code", monospace; font-size: 11.5px; fill: #334155; }
+    .mono-bold { font-family: "JetBrains Mono", "Fira Code", monospace; font-size: 13.5px; font-weight: 700; fill: #0f172a; }
+    .mono-blue { font-family: "JetBrains Mono", "Fira Code", monospace; font-size: 13.5px; font-weight: 700; fill: #0369a1; }
+    .mono-orange { font-family: "JetBrains Mono", "Fira Code", monospace; font-size: 13.5px; font-weight: 700; fill: #c2410c; }
+    .label { font-family: "Inter", "IBM Plex Sans", sans-serif; font-size: 12.5px; fill: #475569; }
+  </style>
+  <rect width="1040" height="460" class="bg"/>
+  <rect x="16" y="16" width="1008" height="428" fill="url(#grid)"/>
+  <rect x="16" y="16" width="1008" height="428" class="frame"/>
+  <rect x="16" y="16" width="1008" height="58" fill="#f8fafc" stroke="#1e293b" stroke-width="1.6"/>
+  <rect x="16" y="16" width="8" height="58" fill="#0369a1"/>
+  <text x="38" y="42" class="h1">ХРАНИЛИЩЕ KAFKA: PAGE CACHE И ZERO-COPY SENDFILE(2)</text>
+  <text x="38" y="63" class="sub">Почему чтение из диска в сеть в Kafka обходится без копирования байтов в user-space память процесса</text>
+
+  <rect x="42" y="98" width="956" height="156" rx="6" class="box-warm"/>
+  <text x="64" y="126" class="mono-orange">ОБЫЧНЫЙ ПУТЬ read() + write(): 4 КОПИРОВАНИЯ И 4 ПЕРЕКЛЮЧЕНИЯ КОНТЕКСТА</text>
+  <rect x="64" y="148" width="175" height="76" rx="4" class="box"/>
+  <text x="151" y="182" text-anchor="middle" class="mono-bold">NVMe / Disk</text>
+  <text x="151" y="202" text-anchor="middle" class="label">файл сегмента .log</text>
+  <line x1="239" y1="186" x2="285" y2="186" class="line" marker-end="url(#arrow)"/>
+  <rect x="290" y="148" width="180" height="76" rx="4" class="box-dark"/>
+  <text x="380" y="182" text-anchor="middle" class="mono-bold">Kernel Page Cache</text>
+  <text x="380" y="202" text-anchor="middle" class="label">1. DMA copy</text>
+  <line x1="470" y1="168" x2="520" y2="168" class="line-orange" marker-end="url(#arrowOrange)"/>
+  <rect x="525" y="148" width="190" height="76" rx="4" class="box"/>
+  <text x="620" y="182" text-anchor="middle" class="mono-orange">User-Space Heap</text>
+  <text x="620" y="202" text-anchor="middle" class="label">2. CPU copy + 3. обратно</text>
+  <line x1="715" y1="186" x2="765" y2="186" class="line-orange" marker-end="url(#arrowOrange)"/>
+  <rect x="770" y="148" width="205" height="76" rx="4" class="box-dark"/>
+  <text x="872" y="182" text-anchor="middle" class="mono-bold">Socket Buffer → NIC</text>
+  <text x="872" y="202" text-anchor="middle" class="label">4. DMA в сетевую карту</text>
+
+  <rect x="42" y="274" width="956" height="150" rx="6" class="box-accent"/>
+  <text x="64" y="302" class="mono-blue">ZERO-COPY sendfile(2): ДАННЫЕ НЕ ВХОДЯТ В USER-SPACE БРОКЕРА</text>
+  <rect x="64" y="324" width="195" height="76" rx="4" class="box"/>
+  <text x="161" y="358" text-anchor="middle" class="mono-bold">NVMe / Сегмент .log</text>
+  <text x="161" y="378" text-anchor="middle" class="label">+ разреженный .index</text>
+  <line x1="259" y1="362" x2="320" y2="362" class="line-blue" marker-end="url(#arrowBlue)"/>
+  <rect x="325" y="324" width="235" height="76" rx="4" class="box"/>
+  <text x="442" y="358" text-anchor="middle" class="mono-blue">Kernel Page Cache (OS)</text>
+  <text x="442" y="378" text-anchor="middle" class="label">Горячие батчи уже в RAM</text>
+  <line x1="560" y1="362" x2="725" y2="362" class="line-blue" marker-end="url(#arrowBlue)"/>
+  <text x="642" y="352" text-anchor="middle" class="mono-blue">DMA scatter-gather</text>
+  <rect x="730" y="324" width="245" height="76" rx="4" class="box"/>
+  <text x="852" y="358" text-anchor="middle" class="mono-blue">Сетевая карта (NIC)</text>
+  <text x="852" y="378" text-anchor="middle" class="label">При включённом TLS: kTLS / CPU</text>
+
+</svg>

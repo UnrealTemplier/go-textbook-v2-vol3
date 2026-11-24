@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="460" viewBox="0 0 1040 460">
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#e2e8f0" stroke-width="0.7"/>
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#1e293b"/>
+    </marker>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#0369a1"/>
+    </marker>
+    <marker id="arrowOrange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#c2410c"/>
+    </marker>
+  </defs>
+  <style>
+    .bg { fill: #fcfaf5; }
+    .frame { fill: none; stroke: #1e293b; stroke-width: 2; }
+    .box { fill: #ffffff; stroke: #1e293b; stroke-width: 1.8; }
+    .box-accent { fill: #f0f9ff; stroke: #0369a1; stroke-width: 2; }
+    .box-warm { fill: #fff7ed; stroke: #c2410c; stroke-width: 2; }
+    .box-dark { fill: #f1f5f9; stroke: #334155; stroke-width: 1.8; }
+    .line { fill: none; stroke: #1e293b; stroke-width: 2; }
+    .line-blue { fill: none; stroke: #0369a1; stroke-width: 2.2; }
+    .line-orange { fill: none; stroke: #c2410c; stroke-width: 2.2; }
+    .line-dash { fill: none; stroke: #64748b; stroke-width: 1.6; stroke-dasharray: 6 4; }
+    .h1 { font-family: "JetBrains Mono", "Fira Code", monospace; font-size: 18px; font-weight: 700; fill: #0f172a; }
+    .sub { font-family: "Inter", "IBM Plex Sans", sans-serif; font-size: 13px; fill: #334155; }
+    .mono { font-family: "JetBrains Mono", "Fira Code", monospace; font-size: 13px; fill: #0f172a; }
+    .mono-sm { font-family: "JetBrains Mono", "Fira Code", monospace; font-size: 11.5px; fill: #334155; }
+    .mono-bold { font-family: "JetBrains Mono", "Fira Code", monospace; font-size: 13.5px; font-weight: 700; fill: #0f172a; }
+    .mono-blue { font-family: "JetBrains Mono", "Fira Code", monospace; font-size: 13.5px; font-weight: 700; fill: #0369a1; }
+    .mono-orange { font-family: "JetBrains Mono", "Fira Code", monospace; font-size: 13.5px; font-weight: 700; fill: #c2410c; }
+    .label { font-family: "Inter", "IBM Plex Sans", sans-serif; font-size: 12.5px; fill: #475569; }
+  </style>
+  <rect width="1040" height="460" class="bg"/>
+  <rect x="16" y="16" width="1008" height="428" fill="url(#grid)"/>
+  <rect x="16" y="16" width="1008" height="428" class="frame"/>
+  <rect x="16" y="16" width="1008" height="58" fill="#f8fafc" stroke="#1e293b" stroke-width="1.6"/>
+  <rect x="16" y="16" width="8" height="58" fill="#0369a1"/>
+  <text x="38" y="42" class="h1">РАСПРЕДЕЛЕНИЕ ЗАДЕРЖЕК: ПОЧЕМУ СРЕДНЕЕ ВРЁТ О P95 И P99</text>
+  <text x="38" y="63" class="sub">Хвостовая задержка (Tail Latency), эффект усиления при веерных RPC-вызовах и Coordinated Omission</text>
+
+  <rect x="42" y="98" width="585" height="325" rx="6" class="box"/>
+  <text x="334" y="128" text-anchor="middle" class="mono-blue">ГИСТОГРАММА ВРЕМЕНИ ОТВЕТА ORDERSTREAM</text>
+  <line x1="82" y1="340" x2="592" y2="340" class="line" marker-end="url(#arrow)"/>
+  <line x1="82" y1="340" x2="82" y2="152" class="line" marker-end="url(#arrow)"/>
+
+  <rect x="108" y="205" width="42" height="135" fill="#0369a1" opacity="0.85"/>
+  <rect x="158" y="172" width="42" height="168" fill="#0369a1"/>
+  <rect x="208" y="218" width="42" height="122" fill="#0369a1" opacity="0.8"/>
+  <rect x="258" y="268" width="42" height="72" fill="#64748b"/>
+  <rect x="308" y="302" width="42" height="38" fill="#64748b"/>
+  <rect x="358" y="318" width="42" height="22" fill="#c2410c" opacity="0.8"/>
+  <rect x="408" y="324" width="42" height="16" fill="#c2410c"/>
+  <rect x="458" y="328" width="42" height="12" fill="#c2410c"/>
+  <rect x="508" y="326" width="42" height="14" fill="#c2410c"/>
+
+  <line x1="179" y1="154" x2="179" y2="352" class="line-dash"/>
+  <text x="179" y="148" text-anchor="middle" class="mono-blue">p50 = 14 мс</text>
+
+  <line x1="379" y1="185" x2="379" y2="352" class="line-dash"/>
+  <text x="379" y="178" text-anchor="middle" class="mono-bold">p95 = 95 мс</text>
+
+  <line x1="529" y1="218" x2="529" y2="352" class="line-orange"/>
+  <text x="529" y="210" text-anchor="middle" class="mono-orange">p99 = 240 мс</text>
+
+  <text x="334" y="388" text-anchor="middle" class="label">Среднее (mean) = 24 мс маскирует долгие GC-паузы и блокировки пула БД.</text>
+
+  <rect x="650" y="98" width="348" height="325" rx="6" class="box-dark"/>
+  <text x="824" y="128" text-anchor="middle" class="mono-orange">ДВЕ ЛОВУШКИ ЗАМЕРОВ</text>
+
+  <rect x="672" y="150" width="304" height="118" rx="4" class="box"/>
+  <text x="824" y="176" text-anchor="middle" class="mono-bold">1. Tail Amplification в BFF</text>
+  <text x="824" y="200" text-anchor="middle" class="label">Если запрос ждёт N = 10 подзапросов</text>
+  <text x="824" y="220" text-anchor="middle" class="label">с p99 = 240 мс, вероятность упереться</text>
+  <text x="824" y="240" text-anchor="middle" class="mono-orange">в хвост: 1 - 0.99^10 ≈ 9.6%</text>
+
+  <rect x="672" y="284" width="304" height="118" rx="4" class="box-warm"/>
+  <text x="824" y="310" text-anchor="middle" class="mono-orange">2. Coordinated Omission</text>
+  <text x="824" y="334" text-anchor="middle" class="label">Closed-loop генератор ждёт ответа,</text>
+  <text x="824" y="354" text-anchor="middle" class="label">притормаживая во время паузы сервера.</text>
+  <text x="824" y="376" text-anchor="middle" class="label">Используйте Open-loop (k6 / Vegeta).</text>
+
+</svg>

@@ -1,0 +1,33 @@
+["cover-module-05-testing-contracts.svg"]
+# Инженерная обложка MOD 05 Тома 3 (7 КБ)
+caption = "Инженерная карта Модуля 5: пирамида тестирования, дублёры кода и контрактная проверка HTTP/gRPC (project/step04/)"
+alt = "Инженерный чертёж Модуля 5: пирамида тестирования, матрица Fake/Stub/Spy/Mock и проверка контрактов"
+author = "Серия go-textbook-v2"
+license = "own"
+invert_dark = true
+
+["test-pyramid-and-doubles-matrix.svg"]
+# Техническая SVG-схема Тома 3 (1040×460, 6.0 КБ)
+caption = "Слева — пирамида (Unit → Contract/Transport → E2E); справа — назначение тестовых дублёров Джерарда Месароша в Go"
+alt = "Схема пирамиды тестирования и классификации тестовых дублёров Fake, Stub, Spy и Mock"
+author = "Серия go-textbook-v2"
+license = "own"
+invert_dark = true
+
+["contract-testing-openapi-cdc.svg"]
+# Техническая SVG-схема Тома 3 (1040×460, 5.8 КБ)
+caption = "Два контура проверки: потребитель формирует контракт (Pact), а поставщик (OrderStream) доказывает соответствие в своём CI"
+alt = "Схема контрактного тестирования OpenAPI и Consumer-Driven Contracts с Pact Broker"
+author = "Серия go-textbook-v2"
+license = "own"
+invert_dark = true
+
+["grace-hopper-univac.webp"]
+# Commons: File:Grace Hopper and UNIVAC.jpg; лицензия там: CC BY 2.0
+caption = "Грейс Хоппер у пульта UNIVAC: от первого компилятора до системного поиска дефектов (дебаггинга) и инженерного QA"
+alt = "Грейс Хоппер за пультом компьютера UNIVAC"
+author = "Flickr: Grace Hopper and UNIVAC"
+license = "CC BY 2.0"
+license_url = "https://creativecommons.org/licenses/by/2.0"
+source = "https://commons.wikimedia.org/wiki/File:Grace_Hopper_and_UNIVAC.jpg"
+modified = "WebP (качество 80)"

@@ -1,0 +1,49 @@
+["cover-module-02-rest-openapi.svg"]
+# Инженерная обложка MOD 02 Тома 3 (8 КБ)
+caption = "Инженерная карта Модуля 2: контракты REST v1, защита от дублей по Idempotency-Key и API-first схема OpenAPI (project/step02/)"
+alt = "Инженерный чертёж Модуля 2: жизненный цикл REST-контракта, Idempotency-Key, ETag 304, Token Bucket и OpenAPI 3.1"
+author = "Серия go-textbook-v2"
+license = "own"
+invert_dark = true
+
+["idempotency-key-state-machine.svg"]
+# Техническая SVG-схема Тома 3 (1040×460, 5.7 КБ)
+caption = "Жизненный цикл ключа идемпотентности: вычисление SHA-256 от тела запроса, кэшированный повтор (200) и отказ при конфликте (409)"
+alt = "Диаграмма состояний проверки Idempotency-Key с хешем тела запроса в REST API"
+author = "Серия go-textbook-v2"
+license = "own"
+invert_dark = true
+
+["cursor-vs-offset-etag-flow.svg"]
+# Техническая SVG-схема Тома 3 (1040×460, 5.8 КБ)
+caption = "Сравнение OFFSET и Keyset Cursor, а также работа заголовков If-None-Match (экономия трафика 304) и If-Match (защита от lost update 412)"
+alt = "Схема работы cursor-пагинации и условных HTTP-заголовков ETag If-None-Match и If-Match"
+author = "Серия go-textbook-v2"
+license = "own"
+invert_dark = true
+
+["rate-limit-token-bucket-vs-sliding.svg"]
+# Техническая SVG-схема Тома 3 (1040×460, 5.9 КБ)
+caption = "Сравнение Token Bucket (допускает контролируемый burst) и Sliding Window Counter (сглаживает границу минуты)"
+alt = "Сравнение алгоритмов ограничения частоты запросов Token Bucket и Sliding Window"
+author = "Серия go-textbook-v2"
+license = "own"
+invert_dark = true
+
+["openapi-first-codegen-flow.svg"]
+# Техническая SVG-схема Тома 3 (1040×460, 6.3 КБ)
+caption = "Пайплайн API-first в OrderStream: проектирование openapi.yaml, линтер совместимости, генерация Go-кода и тесты соответствия"
+alt = "Схема процесса API-first разработки на OpenAPI 3.1 и кодогенерации для Go"
+author = "Серия go-textbook-v2"
+license = "own"
+invert_dark = true
+
+["www-proposal-cern.webp"]
+# Commons: File:Tim Berners-Lee’s proposal for a World Wide Web hypertext proposal, notice board, CERN.jpg; лицензия там: CC0
+caption = "Предложение Тима Бернерса-Ли о гипертекстовой системе в CERN — истоки ресурсно-ориентированной архитектуры Веба"
+alt = "Меморандум Тима Бернерса-Ли с предложением World Wide Web в CERN"
+author = "Mramoeba"
+license = "CC0"
+license_url = "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+source = "https://commons.wikimedia.org/wiki/File:Tim_Berners-Lee%E2%80%99s_proposal_for_a_World_Wide_Web_hypertext_proposal,_notice_board,_CERN.jpg"
+modified = "уменьшено до 1600 px по длинной стороне, WebP (качество 80)"

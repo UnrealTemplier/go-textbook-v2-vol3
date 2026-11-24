@@ -1,0 +1,41 @@
+["cover-module-07-architecture-design.svg"]
+# Инженерная обложка MOD 07 Тома 3 (7 КБ)
+caption = "Инженерная карта Модуля 7: гексагональные порты/адаптеры, границы агрегатов DDD и эволюция архитектуры (project/step05/)"
+alt = "Инженерный чертёж Модуля 7: Hexagonal Architecture, агрегат OrderAggregate, модульный монолит и System Design"
+author = "Серия go-textbook-v2"
+license = "own"
+invert_dark = true
+
+["hexagonal-ports-adapters-rings.svg"]
+# Техническая SVG-схема Тома 3 (1040×460, 5.7 КБ)
+caption = "Слои OrderStream в project/step05: входящие адаптеры (HTTP/gRPC) → UseCase → домен OrderAggregate → порты → адаптеры хранения/событий"
+alt = "Схема гексагональной архитектуры Ports and Adapters в проекте OrderStream"
+author = "Серия go-textbook-v2"
+license = "own"
+invert_dark = true
+
+["monolith-modular-vs-microservices.svg"]
+# Техническая SVG-схема Тома 3 (1040×460, 6.2 КБ)
+caption = "Эволюция архитектуры: от переплетённого «кома грязи» к модульному монолиту через internal-пакеты и выносу микросервисов при реальной нужде"
+alt = "Сравнение классического монолита, модульного монолита и микросервисной архитектуры"
+author = "Серия go-textbook-v2"
+license = "own"
+invert_dark = true
+
+["strangler-fig-migration-phases.svg"]
+# Техническая SVG-схема Тома 3 (1040×460, 6.1 КБ)
+caption = "Три фазы паттерна Strangler Fig: перехват маршрутов на прокси, двойная синхронизация через CDC/Outbox и вывод старого кода"
+alt = "Схема трёх фаз миграции Strangler Fig от монолита к новому сервису OrderStream"
+author = "Серия go-textbook-v2"
+license = "own"
+invert_dark = true
+
+["rob-pike-go-design.webp"]
+# Commons: File:Rob Pike explains Go (4422369560).jpg; лицензия там: CC BY-SA 2.0
+caption = "Роб Пайк рассказывает об устройстве Go: отказ от лишних иерархий в пользу простых композируемых пакетов"
+alt = "Роб Пайк во время доклада о языке Go"
+author = "Christopher Neugebauer from Hobart, Australia"
+license = "CC BY-SA 2.0"
+license_url = "https://creativecommons.org/licenses/by-sa/2.0"
+source = "https://commons.wikimedia.org/wiki/File:Rob_Pike_explains_Go_(4422369560).jpg"
+modified = "уменьшено до 1600 px по длинной стороне, WebP (качество 80)"

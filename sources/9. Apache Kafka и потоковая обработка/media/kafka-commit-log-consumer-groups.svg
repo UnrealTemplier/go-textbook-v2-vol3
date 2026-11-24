@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="460" viewBox="0 0 1040 460">
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#e2e8f0" stroke-width="0.7"/>
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#1e293b"/>
+    </marker>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#0369a1"/>
+    </marker>
+    <marker id="arrowOrange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#c2410c"/>
+    </marker>
+  </defs>
+  <style>
+    .bg { fill: #fcfaf5; }
+    .frame { fill: none; stroke: #1e293b; stroke-width: 2; }
+    .box { fill: #ffffff; stroke: #1e293b; stroke-width: 1.8; }
+    .box-accent { fill: #f0f9ff; stroke: #0369a1; stroke-width: 2; }
+    .box-warm { fill: #fff7ed; stroke: #c2410c; stroke-width: 2; }
+    .box-dark { fill: #f1f5f9; stroke: #334155; stroke-width: 1.8; }
+    .line { fill: none; stroke: #1e293b; stroke-width: 2; }
+    .line-blue { fill: none; stroke: #0369a1; stroke-width: 2.2; }
+    .line-orange { fill: none; stroke: #c2410c; stroke-width: 2.2; }
+    .line-dash { fill: none; stroke: #64748b; stroke-width: 1.6; stroke-dasharray: 6 4; }
+    .h1 { font-family: "JetBrains Mono", "Fira Code", monospace; font-size: 18px; font-weight: 700; fill: #0f172a; }
+    .sub { font-family: "Inter", "IBM Plex Sans", sans-serif; font-size: 13px; fill: #334155; }
+    .mono { font-family: "JetBrains Mono", "Fira Code", monospace; font-size: 13px; fill: #0f172a; }
+    .mono-sm { font-family: "JetBrains Mono", "Fira Code", monospace; font-size: 11.5px; fill: #334155; }
+    .mono-bold { font-family: "JetBrains Mono", "Fira Code", monospace; font-size: 13.5px; font-weight: 700; fill: #0f172a; }
+    .mono-blue { font-family: "JetBrains Mono", "Fira Code", monospace; font-size: 13.5px; font-weight: 700; fill: #0369a1; }
+    .mono-orange { font-family: "JetBrains Mono", "Fira Code", monospace; font-size: 13.5px; font-weight: 700; fill: #c2410c; }
+    .label { font-family: "Inter", "IBM Plex Sans", sans-serif; font-size: 12.5px; fill: #475569; }
+  </style>
+  <rect width="1040" height="460" class="bg"/>
+  <rect x="16" y="16" width="1008" height="428" fill="url(#grid)"/>
+  <rect x="16" y="16" width="1008" height="428" class="frame"/>
+  <rect x="16" y="16" width="1008" height="58" fill="#f8fafc" stroke="#1e293b" stroke-width="1.6"/>
+  <rect x="16" y="16" width="8" height="58" fill="#0369a1"/>
+  <text x="38" y="42" class="h1">ПАРТИЦИОНИРОВАННЫЙ COMMIT LOG KAFKA И CONSUMER GROUPS</text>
+  <text x="38" y="63" class="sub">Порядок внутри партиции по ключу order_id и эксклюзивное владение партициями внутри одной группы</text>
+
+  <rect x="42" y="175" width="165" height="110" rx="6" class="box"/>
+  <text x="124" y="206" text-anchor="middle" class="mono-bold">Order Producer</text>
+  <text x="124" y="228" text-anchor="middle" class="mono-sm">key = order_id</text>
+  <text x="124" y="250" text-anchor="middle" class="label">hash(key) % 3</text>
+  <text x="124" y="268" text-anchor="middle" class="mono-sm">(PID, Seq)</text>
+
+  <line x1="207" y1="210" x2="265" y2="145" class="line-blue" marker-end="url(#arrowBlue)"/>
+  <line x1="207" y1="230" x2="265" y2="230" class="line-blue" marker-end="url(#arrowBlue)"/>
+  <line x1="207" y1="250" x2="265" y2="315" class="line-blue" marker-end="url(#arrowBlue)"/>
+
+  <rect x="270" y="98" width="335" height="270" rx="6" class="box-accent"/>
+  <text x="437" y="124" text-anchor="middle" class="mono-blue">ТОПИК orders.lifecycle (3 партиции)</text>
+
+  <rect x="292" y="138" width="290" height="58" rx="4" class="box"/>
+  <text x="310" y="162" class="mono-bold">P0:</text>
+  <text x="355" y="162" class="mono-sm">[0:ord-1] [1:ord-4] [2:ord-1] →</text>
+  <text x="437" y="184" text-anchor="middle" class="label">Строгий порядок событий одного заказа</text>
+
+  <rect x="292" y="208" width="290" height="58" rx="4" class="box"/>
+  <text x="310" y="232" class="mono-bold">P1:</text>
+  <text x="355" y="232" class="mono-sm">[0:ord-2] [1:ord-2] [2:ord-5] →</text>
+  <text x="437" y="254" text-anchor="middle" class="label">Append-only смещения (Offsets)</text>
+
+  <rect x="292" y="278" width="290" height="58" rx="4" class="box"/>
+  <text x="310" y="302" class="mono-bold">P2:</text>
+  <text x="355" y="302" class="mono-sm">[0:ord-3] [1:ord-6] →</text>
+  <text x="437" y="324" text-anchor="middle" class="label">Независимое чтение по __consumer_offsets</text>
+
+  <line x1="605" y1="167" x2="668" y2="155" class="line" marker-end="url(#arrow)"/>
+  <line x1="605" y1="237" x2="668" y2="175" class="line" marker-end="url(#arrow)"/>
+  <line x1="605" y1="307" x2="668" y2="275" class="line-orange" marker-end="url(#arrowOrange)"/>
+
+  <rect x="673" y="98" width="325" height="270" rx="6" class="box"/>
+  <text x="835" y="124" text-anchor="middle" class="mono-bold">CONSUMER GROUP: billing-cg</text>
+  <rect x="698" y="142" width="275" height="72" rx="4" class="box-dark"/>
+  <text x="835" y="168" text-anchor="middle" class="mono-blue">Worker A читает P0, P1</text>
+  <text x="835" y="192" text-anchor="middle" class="label">Фиксация offset после обработки</text>
+
+  <rect x="698" y="234" width="275" height="72" rx="4" class="box-warm"/>
+  <text x="835" y="260" text-anchor="middle" class="mono-orange">Worker B читает P2</text>
+  <text x="835" y="284" text-anchor="middle" class="label">Больше воркеров, чем партиций = простой</text>
+
+  <text x="835" y="340" text-anchor="middle" class="label">CooperativeStickyAssignor: переезд без паузы</text>
+
+  <text x="520" y="405" text-anchor="middle" class="label">Другие Consumer Groups (analytics-cg, search-cg) читают те же партиции независимо, не удаляя сообщения.</text>
+
+</svg>

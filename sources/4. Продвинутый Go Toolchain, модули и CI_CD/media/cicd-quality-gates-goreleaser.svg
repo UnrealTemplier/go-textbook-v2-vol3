@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="460" viewBox="0 0 1040 460">
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#e2e8f0" stroke-width="0.7"/>
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#1e293b"/>
+    </marker>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#0369a1"/>
+    </marker>
+    <marker id="arrowOrange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#c2410c"/>
+    </marker>
+  </defs>
+  <style>
+    .bg { fill: #fcfaf5; }
+    .frame { fill: none; stroke: #1e293b; stroke-width: 2; }
+    .box { fill: #ffffff; stroke: #1e293b; stroke-width: 1.8; }
+    .box-accent { fill: #f0f9ff; stroke: #0369a1; stroke-width: 2; }
+    .box-warm { fill: #fff7ed; stroke: #c2410c; stroke-width: 2; }
+    .box-dark { fill: #f1f5f9; stroke: #334155; stroke-width: 1.8; }
+    .line { fill: none; stroke: #1e293b; stroke-width: 2; }
+    .line-blue { fill: none; stroke: #0369a1; stroke-width: 2.2; }
+    .line-orange { fill: none; stroke: #c2410c; stroke-width: 2.2; }
+    .line-dash { fill: none; stroke: #64748b; stroke-width: 1.6; stroke-dasharray: 6 4; }
+    .h1 { font-family: "JetBrains Mono", "Fira Code", monospace; font-size: 18px; font-weight: 700; fill: #0f172a; }
+    .sub { font-family: "Inter", "IBM Plex Sans", sans-serif; font-size: 13px; fill: #334155; }
+    .mono { font-family: "JetBrains Mono", "Fira Code", monospace; font-size: 13px; fill: #0f172a; }
+    .mono-sm { font-family: "JetBrains Mono", "Fira Code", monospace; font-size: 11.5px; fill: #334155; }
+    .mono-bold { font-family: "JetBrains Mono", "Fira Code", monospace; font-size: 13.5px; font-weight: 700; fill: #0f172a; }
+    .mono-blue { font-family: "JetBrains Mono", "Fira Code", monospace; font-size: 13.5px; font-weight: 700; fill: #0369a1; }
+    .mono-orange { font-family: "JetBrains Mono", "Fira Code", monospace; font-size: 13.5px; font-weight: 700; fill: #c2410c; }
+    .label { font-family: "Inter", "IBM Plex Sans", sans-serif; font-size: 12.5px; fill: #475569; }
+  </style>
+  <rect width="1040" height="460" class="bg"/>
+  <rect x="16" y="16" width="1008" height="428" fill="url(#grid)"/>
+  <rect x="16" y="16" width="1008" height="428" class="frame"/>
+  <rect x="16" y="16" width="1008" height="58" fill="#f8fafc" stroke="#1e293b" stroke-width="1.6"/>
+  <rect x="16" y="16" width="8" height="58" fill="#0369a1"/>
+  <text x="38" y="42" class="h1">КОНВЕЙЕР CI/CD И QUALITY GATES ДЛЯ GO-ПРОЕКТА</text>
+  <text x="38" y="63" class="sub">Принципы Fail-Fast, единая сборка (Build Once) и кэширование модулей в GitHub Actions / GitLab CI</text>
+
+  <rect x="42" y="110" width="170" height="175" rx="6" class="box-dark"/>
+  <text x="127" y="140" text-anchor="middle" class="mono-bold">1. Гигиена (5с)</text>
+  <text x="127" y="168" text-anchor="middle" class="mono-sm">gofmt -l .</text>
+  <text x="127" y="190" text-anchor="middle" class="mono-sm">go vet ./...</text>
+  <text x="127" y="212" text-anchor="middle" class="mono-sm">go mod verify</text>
+  <text x="127" y="246" text-anchor="middle" class="label">Мгновенный отсев</text>
+  <text x="127" y="264" text-anchor="middle" class="label">сломанных PR</text>
+
+  <line x1="212" y1="197" x2="245" y2="197" class="line-blue" marker-end="url(#arrowBlue)"/>
+
+  <rect x="250" y="110" width="185" height="175" rx="6" class="box-accent"/>
+  <text x="342" y="140" text-anchor="middle" class="mono-blue">2. Линтинг (20с)</text>
+  <text x="342" y="168" text-anchor="middle" class="mono-sm">golangci-lint run</text>
+  <text x="342" y="192" text-anchor="middle" class="label">errcheck · govet</text>
+  <text x="342" y="212" text-anchor="middle" class="label">bodyclose · errorlint</text>
+  <text x="342" y="246" text-anchor="middle" class="label">Единые правила в</text>
+  <text x="342" y="264" text-anchor="middle" class="mono-sm">.golangci.yml</text>
+
+  <line x1="435" y1="197" x2="468" y2="197" class="line-blue" marker-end="url(#arrowBlue)"/>
+
+  <rect x="473" y="110" width="230" height="175" rx="6" class="box-accent"/>
+  <text x="588" y="140" text-anchor="middle" class="mono-blue">3. Тесты и гонки (45с)</text>
+  <text x="588" y="168" text-anchor="middle" class="mono-sm">go test -race -count=1</text>
+  <text x="588" y="192" text-anchor="middle" class="label">Регрессионный корпус</text>
+  <text x="588" y="212" text-anchor="middle" class="label">фазз-тестов без -fuzz</text>
+  <text x="588" y="246" text-anchor="middle" class="label">Кэш: GOMODCACHE +</text>
+  <text x="588" y="264" text-anchor="middle" class="label">GOCACHE по go.sum</text>
+
+  <line x1="703" y1="197" x2="736" y2="197" class="line-orange" marker-end="url(#arrowOrange)"/>
+
+  <rect x="741" y="110" width="257" height="175" rx="6" class="box-warm"/>
+  <text x="869" y="140" text-anchor="middle" class="mono-orange">4. Релиз (по тегу v*)</text>
+  <text x="869" y="168" text-anchor="middle" class="mono-sm">GoReleaser + -trimpath</text>
+  <text x="869" y="192" text-anchor="middle" class="label">linux/amd64 · linux/arm64</text>
+  <text x="869" y="212" text-anchor="middle" class="label">checksums.txt + SBOM</text>
+  <text x="869" y="246" text-anchor="middle" class="label">Подпись cosign +</text>
+  <text x="869" y="264" text-anchor="middle" class="label">Changelog из коммитов</text>
+
+  <rect x="42" y="315" width="956" height="104" rx="6" class="box"/>
+  <text x="520" y="346" text-anchor="middle" class="mono-bold">ПРАВИЛО НАДЁЖНОГО CI: GIT FETCH-DEPTH 0 + ВОСПРОИЗВОДИМАЯ СБОРКА</text>
+  <text x="520" y="372" text-anchor="middle" class="label">Поверхностный клон ломает git describe и автогенерацию changelog по тегам.</text>
+  <text x="520" y="394" text-anchor="middle" class="label">Однажды собранный и проверенный бинарник не пересобирается заново для продакшена (Build Once).</text>
+
+</svg>

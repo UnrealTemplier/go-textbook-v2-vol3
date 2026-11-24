@@ -1,0 +1,41 @@
+["cover-module-08-rabbitmq-nats.svg"]
+# Инженерная обложка MOD 08 Тома 3 (7 КБ)
+caption = "Инженерная карта Модуля 8: семантики доставки, маршрутизация RabbitMQ, отложенные ретраи DLX и субъекты NATS (project/step06/)"
+alt = "Инженерный чертёж Модуля 8: RabbitMQ Exchange/Queue/DLQ, QoS prefetch, NATS JetStream и матрица брокеров"
+author = "Серия go-textbook-v2"
+license = "own"
+invert_dark = true
+
+["sync-cascade-vs-async-backpressure.svg"]
+# Техническая SVG-схема Тома 3 (1040×460, 6.1 КБ)
+caption = "Сравнение синхронной цепочки HTTP/gRPC (умножение вероятности отказов) и асинхронной шины с ограниченной очередью и prefetch"
+alt = "Сравнение синхронного каскада отказов и асинхронного буфера очереди с backpressure"
+author = "Серия go-textbook-v2"
+license = "own"
+invert_dark = true
+
+["rabbitmq-exchanges-bindings-dlx.svg"]
+# Техническая SVG-схема Тома 3 (1040×460, 5.9 КБ)
+caption = "Маршрутизация в RabbitMQ (step06): Topic Exchange по ключам * и #, подтверждение ACK/NACK с prefetch и отвод сбоев в DLQ"
+alt = "Схема обмена сообщениями в RabbitMQ через Exchanges, Bindings, Prefetch и Dead Letter Exchange"
+author = "Серия go-textbook-v2"
+license = "own"
+invert_dark = true
+
+["nats-subjects-and-jetstream.svg"]
+# Техническая SVG-схема Тома 3 (1040×460, 5.4 КБ)
+caption = "Сравнение Core NATS (шаблоны * и >, Request-Reply, At-Most-Once) и NATS JetStream (Stream Retention, Ack/Nak/Term, Pull Consumer)"
+alt = "Схема работы субъектов Core NATS и персистентных стримов NATS JetStream"
+author = "Серия go-textbook-v2"
+license = "own"
+invert_dark = true
+
+["creed-paper-tape-queue.webp"]
+# Commons: File:Creed model 6S-2 paper tape reader.jpg; лицензия там: CC BY-SA 4.0
+caption = "Считыватель перфоленты Creed 6S-2: физическая буферизация сообщений позволяла передавать данные асинхронно со скоростью канала"
+alt = "Механический считыватель телеграфной перфоленты Creed 6S-2"
+author = "TedColes"
+license = "CC BY-SA 4.0"
+license_url = "https://creativecommons.org/licenses/by-sa/4.0"
+source = "https://commons.wikimedia.org/wiki/File:Creed_model_6S-2_paper_tape_reader.jpg"
+modified = "уменьшено до 1600 px по длинной стороне, WebP (качество 80)"

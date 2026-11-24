@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="460" viewBox="0 0 1040 460">
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#e2e8f0" stroke-width="0.7"/>
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#1e293b"/>
+    </marker>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#0369a1"/>
+    </marker>
+    <marker id="arrowOrange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#c2410c"/>
+    </marker>
+  </defs>
+  <style>
+    .bg { fill: #fcfaf5; }
+    .frame { fill: none; stroke: #1e293b; stroke-width: 2; }
+    .box { fill: #ffffff; stroke: #1e293b; stroke-width: 1.8; }
+    .box-accent { fill: #f0f9ff; stroke: #0369a1; stroke-width: 2; }
+    .box-warm { fill: #fff7ed; stroke: #c2410c; stroke-width: 2; }
+    .box-dark { fill: #f1f5f9; stroke: #334155; stroke-width: 1.8; }
+    .line { fill: none; stroke: #1e293b; stroke-width: 2; }
+    .line-blue { fill: none; stroke: #0369a1; stroke-width: 2.2; }
+    .line-orange { fill: none; stroke: #c2410c; stroke-width: 2.2; }
+    .line-dash { fill: none; stroke: #64748b; stroke-width: 1.6; stroke-dasharray: 6 4; }
+    .h1 { font-family: "JetBrains Mono", "Fira Code", monospace; font-size: 18px; font-weight: 700; fill: #0f172a; }
+    .sub { font-family: "Inter", "IBM Plex Sans", sans-serif; font-size: 13px; fill: #334155; }
+    .mono { font-family: "JetBrains Mono", "Fira Code", monospace; font-size: 13px; fill: #0f172a; }
+    .mono-sm { font-family: "JetBrains Mono", "Fira Code", monospace; font-size: 11.5px; fill: #334155; }
+    .mono-bold { font-family: "JetBrains Mono", "Fira Code", monospace; font-size: 13.5px; font-weight: 700; fill: #0f172a; }
+    .mono-blue { font-family: "JetBrains Mono", "Fira Code", monospace; font-size: 13.5px; font-weight: 700; fill: #0369a1; }
+    .mono-orange { font-family: "JetBrains Mono", "Fira Code", monospace; font-size: 13.5px; font-weight: 700; fill: #c2410c; }
+    .label { font-family: "Inter", "IBM Plex Sans", sans-serif; font-size: 12.5px; fill: #475569; }
+  </style>
+  <rect width="1040" height="460" class="bg"/>
+  <rect x="16" y="16" width="1008" height="428" fill="url(#grid)"/>
+  <rect x="16" y="16" width="1008" height="428" class="frame"/>
+  <rect x="16" y="16" width="1008" height="58" fill="#f8fafc" stroke="#1e293b" stroke-width="1.6"/>
+  <rect x="16" y="16" width="8" height="58" fill="#0369a1"/>
+  <text x="38" y="42" class="h1">МИГРАЦИЯ АРХИТЕКТУРЫ ПО ПАТТЕРНУ STRANGLER FIG</text>
+  <text x="38" y="63" class="sub">Безопасный вынос модуля заказов из монолита через фасад маршрутизации, теневое чтение и канарейку</text>
+
+  <rect x="42" y="102" width="305" height="318" rx="6" class="box"/>
+  <text x="194" y="132" text-anchor="middle" class="mono-bold">ФАЗА 1: ФАСАД И ПЕРЕХВАТ</text>
+  <rect x="68" y="156" width="253" height="58" rx="4" class="box-accent"/>
+  <text x="194" y="184" text-anchor="middle" class="mono-blue">API Gateway / Proxy</text>
+  <text x="194" y="202" text-anchor="middle" class="label">100% трафика идёт в монолит</text>
+  <line x1="194" y1="214" x2="194" y2="254" class="line" marker-end="url(#arrow)"/>
+  <rect x="68" y="258" width="253" height="72" rx="4" class="box-dark"/>
+  <text x="194" y="288" text-anchor="middle" class="mono-bold">Legacy Монолит</text>
+  <text x="194" y="310" text-anchor="middle" class="label">Заказы + Пользователи + Склад</text>
+  <text x="194" y="378" text-anchor="middle" class="label">Новый сервис OrderStream пока пуст</text>
+
+  <rect x="368" y="102" width="305" height="318" rx="6" class="box-accent"/>
+  <text x="520" y="132" text-anchor="middle" class="mono-blue">ФАЗА 2: SHADOW &amp; CANARY</text>
+  <rect x="394" y="156" width="253" height="58" rx="4" class="box"/>
+  <text x="520" y="184" text-anchor="middle" class="mono-bold">Proxy (5% → 50% /orders)</text>
+  <text x="520" y="202" text-anchor="middle" class="label">Сравнение ответов Shadow Read</text>
+  <line x1="460" y1="214" x2="445" y2="254" class="line" marker-end="url(#arrow)"/>
+  <line x1="580" y1="214" x2="595" y2="254" class="line-blue" marker-end="url(#arrowBlue)"/>
+  <rect x="386" y="258" width="122" height="72" rx="4" class="box-dark"/>
+  <text x="447" y="290" text-anchor="middle" class="mono-sm">Монолит</text>
+  <text x="447" y="310" text-anchor="middle" class="label">остаток</text>
+  <rect x="522" y="258" width="132" height="72" rx="4" class="box-warm"/>
+  <text x="588" y="290" text-anchor="middle" class="mono-orange">OrderStream</text>
+  <text x="588" y="310" text-anchor="middle" class="label">новая БД</text>
+  <text x="520" y="378" text-anchor="middle" class="label">Данные мигрируют через CDC / Dual-Read</text>
+
+  <rect x="694" y="102" width="304" height="318" rx="6" class="box-warm"/>
+  <text x="846" y="132" text-anchor="middle" class="mono-orange">ФАЗА 3: ВЫВОД LEGACY</text>
+  <rect x="720" y="156" width="252" height="58" rx="4" class="box"/>
+  <text x="846" y="184" text-anchor="middle" class="mono-bold">Proxy: 100% → OrderStream</text>
+  <text x="846" y="202" text-anchor="middle" class="label">Старые роуты отключены</text>
+  <line x1="846" y1="214" x2="846" y2="254" class="line-orange" marker-end="url(#arrowOrange)"/>
+  <rect x="720" y="258" width="252" height="72" rx="4" class="box-accent"/>
+  <text x="846" y="288" text-anchor="middle" class="mono-blue">OrderStream (v1)</text>
+  <text x="846" y="310" text-anchor="middle" class="label">Собственная схема и деплой</text>
+  <text x="846" y="378" text-anchor="middle" class="label">Мёртвый код в монолите удалён</text>
+
+</svg>

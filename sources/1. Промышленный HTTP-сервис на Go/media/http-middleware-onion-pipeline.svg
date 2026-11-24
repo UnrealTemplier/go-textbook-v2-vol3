@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="460" viewBox="0 0 1040 460">
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#e2e8f0" stroke-width="0.7"/>
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#1e293b"/>
+    </marker>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#0369a1"/>
+    </marker>
+    <marker id="arrowOrange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#c2410c"/>
+    </marker>
+  </defs>
+  <style>
+    .bg { fill: #fcfaf5; }
+    .frame { fill: none; stroke: #1e293b; stroke-width: 2; }
+    .box { fill: #ffffff; stroke: #1e293b; stroke-width: 1.8; }
+    .box-accent { fill: #f0f9ff; stroke: #0369a1; stroke-width: 2; }
+    .box-warm { fill: #fff7ed; stroke: #c2410c; stroke-width: 2; }
+    .box-dark { fill: #f1f5f9; stroke: #334155; stroke-width: 1.8; }
+    .line { fill: none; stroke: #1e293b; stroke-width: 2; }
+    .line-blue { fill: none; stroke: #0369a1; stroke-width: 2.2; }
+    .line-orange { fill: none; stroke: #c2410c; stroke-width: 2.2; }
+    .line-dash { fill: none; stroke: #64748b; stroke-width: 1.6; stroke-dasharray: 6 4; }
+    .h1 { font-family: "JetBrains Mono", "Fira Code", monospace; font-size: 18px; font-weight: 700; fill: #0f172a; }
+    .sub { font-family: "Inter", "IBM Plex Sans", sans-serif; font-size: 13px; fill: #334155; }
+    .mono { font-family: "JetBrains Mono", "Fira Code", monospace; font-size: 13px; fill: #0f172a; }
+    .mono-sm { font-family: "JetBrains Mono", "Fira Code", monospace; font-size: 11.5px; fill: #334155; }
+    .mono-bold { font-family: "JetBrains Mono", "Fira Code", monospace; font-size: 13.5px; font-weight: 700; fill: #0f172a; }
+    .mono-blue { font-family: "JetBrains Mono", "Fira Code", monospace; font-size: 13.5px; font-weight: 700; fill: #0369a1; }
+    .mono-orange { font-family: "JetBrains Mono", "Fira Code", monospace; font-size: 13.5px; font-weight: 700; fill: #c2410c; }
+    .label { font-family: "Inter", "IBM Plex Sans", sans-serif; font-size: 12.5px; fill: #475569; }
+  </style>
+  <rect width="1040" height="460" class="bg"/>
+  <rect x="16" y="16" width="1008" height="428" fill="url(#grid)"/>
+  <rect x="16" y="16" width="1008" height="428" class="frame"/>
+  <rect x="16" y="16" width="1008" height="58" fill="#f8fafc" stroke="#1e293b" stroke-width="1.6"/>
+  <rect x="16" y="16" width="8" height="58" fill="#0369a1"/>
+  <text x="38" y="42" class="h1">ПОРЯДОК СЛОЁВ MIDDLEWARE В ORDERSTREAM («ЛУКОВИЦА»)</text>
+  <text x="38" y="63" class="sub">Почему RequestID и Recovery стоят снаружи, а MaxBytesReader и WithTimeout — ближе к обработчику</text>
+
+  <rect x="42" y="102" width="150" height="230" rx="6" class="box-dark"/>
+  <text x="117" y="132" text-anchor="middle" class="mono-bold">1. RequestID</text>
+  <text x="117" y="156" text-anchor="middle" class="label">Читает или</text>
+  <text x="117" y="174" text-anchor="middle" class="label">создаёт ID,</text>
+  <text x="117" y="192" text-anchor="middle" class="label">кладёт в ctx</text>
+  <text x="117" y="210" text-anchor="middle" class="label">и заголовок</text>
+
+  <line x1="192" y1="180" x2="220" y2="180" class="line-blue" marker-end="url(#arrowBlue)"/>
+
+  <rect x="224" y="102" width="150" height="230" rx="6" class="box-warm"/>
+  <text x="299" y="132" text-anchor="middle" class="mono-orange">2. Recovery</text>
+  <text x="299" y="156" text-anchor="middle" class="label">Ловит panic</text>
+  <text x="299" y="174" text-anchor="middle" class="label">через defer,</text>
+  <text x="299" y="192" text-anchor="middle" class="label">отдаёт 500</text>
+  <text x="299" y="210" text-anchor="middle" class="label">с trace_id</text>
+
+  <line x1="374" y1="180" x2="402" y2="180" class="line-blue" marker-end="url(#arrowBlue)"/>
+
+  <rect x="406" y="102" width="155" height="230" rx="6" class="box-dark"/>
+  <text x="483" y="132" text-anchor="middle" class="mono-bold">3. slog Audit</text>
+  <text x="483" y="156" text-anchor="middle" class="label">Замеряет время</text>
+  <text x="483" y="174" text-anchor="middle" class="label">и statusRecorder</text>
+  <text x="483" y="192" text-anchor="middle" class="label">после выхода</text>
+  <text x="483" y="210" text-anchor="middle" class="label">внутренних слоёв</text>
+
+  <line x1="561" y1="180" x2="589" y2="180" class="line-blue" marker-end="url(#arrowBlue)"/>
+
+  <rect x="593" y="102" width="175" height="230" rx="6" class="box-accent"/>
+  <text x="680" y="132" text-anchor="middle" class="mono-blue">4. Body &amp; Timeout</text>
+  <text x="680" y="156" text-anchor="middle" class="label">MaxBytesReader (1 МБ)</text>
+  <text x="680" y="174" text-anchor="middle" class="label">+ context.WithTimeout</text>
+  <text x="680" y="192" text-anchor="middle" class="label">защищают RAM и</text>
+  <text x="680" y="210" text-anchor="middle" class="label">бюджет SLA</text>
+
+  <line x1="768" y1="180" x2="796" y2="180" class="line-orange" marker-end="url(#arrowOrange)"/>
+
+  <rect x="800" y="102" width="198" height="230" rx="6" class="box"/>
+  <text x="899" y="132" text-anchor="middle" class="mono-bold">5. ServeMux Handler</text>
+  <text x="899" y="158" text-anchor="middle" class="mono-sm">POST /orders</text>
+  <text x="899" y="178" text-anchor="middle" class="mono-sm">GET /orders/{id}</text>
+  <text x="899" y="204" text-anchor="middle" class="label">decodeStrictJSON +</text>
+  <text x="899" y="222" text-anchor="middle" class="label">доменная валидация</text>
+
+  <path d="M 899 332 L 899 368 L 117 368 L 117 336" class="line-orange" marker-end="url(#arrowOrange)"/>
+  <rect x="260" y="346" width="520" height="44" rx="4" class="box-warm"/>
+  <text x="520" y="373" text-anchor="middle" class="mono-orange">Обратный путь: запись заголовка X-Request-Id, статуса и аудит-лога в slog</text>
+  <text x="520" y="422" text-anchor="middle" class="label">Ошибочный порядок (Recovery внутри Logging) ломает фиксацию статуса 500 в метриках и логах.</text>
+
+</svg>

@@ -1,0 +1,49 @@
+["cover-module-06-integration-fuzz-qa.svg"]
+# Инженерная обложка MOD 06 Тома 3 (7 КБ)
+caption = "Инженерная карта Модуля 6: эфемерные контейнеры, детектор гонок -race, виртуальное время и фаззинг (project/step04/)"
+alt = "Инженерный чертёж Модуля 6: Testcontainers, гонки данных под -race, FakeClock, Fuzzing и перцентили p95/p99"
+author = "Серия go-textbook-v2"
+license = "own"
+invert_dark = true
+
+["testcontainers-ryuk-lifecycle.svg"]
+# Техническая SVG-схема Тома 3 (1040×460, 6.4 КБ)
+caption = "Запуск эфемерных PostgreSQL/Redis/Kafka через testcontainers-go: случайный порт, WaitStrategy и гарантированная уборка сторожем Ryuk"
+alt = "Диаграмма жизненного цикла testcontainers-go с TestMain, случайными портами и контейнером Ryuk"
+author = "Серия go-textbook-v2"
+license = "own"
+invert_dark = true
+
+["race-detector-vector-clocks.svg"]
+# Техническая SVG-схема Тома 3 (1040×460, 5.7 КБ)
+caption = "Отслеживание отношения Happens-Before через векторные часы в ThreadSanitizer и устранение гонки мьютексом или барьером"
+alt = "Схема работы детектора гонок Go -race с векторными часами двух горутин"
+author = "Серия go-textbook-v2"
+license = "own"
+invert_dark = true
+
+["coverage-guided-fuzzing-loop.svg"]
+# Техническая SVG-схема Тома 3 (1040×460, 6.3 КБ)
+caption = "Механика go test -fuzz: seed-корпус → мутации → проверка инварианта → добавление новых путей покрытия → сохранение сбоя в testdata/fuzz"
+alt = "Схема работы встроенного coverage-guided фаззера Go на примере FuzzParseOrderRequest"
+author = "Серия go-textbook-v2"
+license = "own"
+invert_dark = true
+
+["latency-tail-p50-p95-p99.svg"]
+# Техническая SVG-схема Тома 3 (1040×460, 5.9 КБ)
+caption = "Гистограмма задержек: при среднем значении 18 мс хвост p99 уходит за 240 мс; в BFF с 5 параллельными вызовами страдает каждый 20-й пользователь"
+alt = "График распределения задержек API с медианой p50, 95-м и 99-м перцентилями"
+author = "Серия go-textbook-v2"
+license = "own"
+invert_dark = true
+
+["shipping-containers-isolation.webp"]
+# Commons: File:20 Foot Shipping Container Storage Yard.jpg; лицензия там: CC BY-SA 4.0
+caption = "Стандартизированные грузовые контейнеры вдохновили изоляцию программных сред в Docker и Testcontainers"
+alt = "Стандартизированные транспортные контейнеры на терминале"
+author = "IPLManagement"
+license = "CC BY-SA 4.0"
+license_url = "https://creativecommons.org/licenses/by-sa/4.0"
+source = "https://commons.wikimedia.org/wiki/File:20_Foot_Shipping_Container_Storage_Yard.jpg"
+modified = "WebP (качество 80)"

@@ -1,0 +1,41 @@
+["cover-module-01-http-service.svg"]
+# Инженерная обложка MOD 01 Тома 3 (8 КБ)
+caption = "Инженерная карта Модуля 1: конвейер middleware, строгая валидация и жизненный цикл сервиса OrderStream (project/step01/)"
+alt = "Инженерный чертёж Модуля 1: цепочка middleware HTTP-сервера OrderStream, конфиг, DI, RFC 9457 и worker pool"
+author = "Серия go-textbook-v2"
+license = "own"
+invert_dark = true
+
+["http-middleware-onion-pipeline.svg"]
+# Техническая SVG-схема Тома 3 (1040×460, 6.5 КБ)
+caption = "Цепочка middleware в Go: входной запрос проходит слои слева направо и возвращается через них же с заголовками и логом"
+alt = "Схема слоёв middleware HTTP-сервера OrderStream от RequestID до обработчика ServeMux"
+author = "Серия go-textbook-v2"
+license = "own"
+invert_dark = true
+
+["rfc9457-problem-details-anatomy.svg"]
+# Техническая SVG-схема Тома 3 (1040×460, 5.4 КБ)
+caption = "Структура ошибки RFC 9457 Problem Details: поля type, title, status, detail, instance и trace_id для корреляции с логами"
+alt = "Схема полей JSON-ответа стандарта RFC 9457 Problem Details в OrderStream"
+author = "Серия go-textbook-v2"
+license = "own"
+invert_dark = true
+
+["graceful-shutdown-drain-timeline.svg"]
+# Техническая SVG-схема Тома 3 (1040×460, 6.3 КБ)
+caption = "Последовательность при SIGTERM: отключение /readyz (503), пауза дренирования, srv.Shutdown(ctx) и WorkerPool.Close()"
+alt = "Временная диаграмма Graceful Shutdown сервиса OrderStream при получении SIGTERM"
+author = "Серия go-textbook-v2"
+license = "own"
+invert_dark = true
+
+["nextcube-first-web-server.webp"]
+# Commons: File:First-server-cern-computer-center.jpg; лицензия там: CC BY-SA 3.0
+caption = "NeXTcube в CERN — первый веб-сервер в истории (1990), с которого началась эволюция HTTP-бэкендов"
+alt = "Компьютер NeXTcube в CERN, служивший первым веб-сервером"
+author = "Zuzanna K. Filutowska"
+license = "CC BY-SA 3.0"
+license_url = "https://creativecommons.org/licenses/by-sa/3.0"
+source = "https://commons.wikimedia.org/wiki/File:First-server-cern-computer-center.jpg"
+modified = "уменьшено до 1600 px по длинной стороне, WebP (качество 80)"

@@ -1,0 +1,67 @@
+["cover-module-10-patterns-temporal-final.svg"]
+# Инженерная обложка MOD 10 Тома 3 (8 КБ)
+caption = "Инженерная карта Модуля 10: сквозная архитектура OrderStream — от Transactional Outbox и CQRS до replayable Saga (step08/ + final/)"
+alt = "Инженерный чертёж Модуля 10: Transactional Outbox, Commit Log, Inbox, CQRS Read Model и Temporal Durable Saga"
+author = "Серия go-textbook-v2"
+license = "own"
+invert_dark = true
+
+["dual-write-vs-transactional-outbox.svg"]
+# Техническая SVG-схема Тома 3 (1040×460, 5.6 КБ)
+caption = "Слева — две несвязанные точки отказа при Dual Write; справа — атомарная запись в таблицы orders + outbox и фоновый Relay / CDC"
+alt = "Сравнение ошибки двойной записи Dual Write и паттерна Transactional Outbox"
+author = "Серия go-textbook-v2"
+license = "own"
+invert_dark = true
+
+["inbox-cqrs-event-sourcing-flow.svg"]
+# Техническая SVG-схема Тома 3 (1040×460, 6.2 КБ)
+caption = "Связка Event Sourcing (журнал переходов), Inbox (таблица event_id) и CQRS Read Model (OrderReadView с оптимистичной версией)"
+alt = "Архитектурная схема Event Sourcing, Transactional Inbox и CQRS-проекции чтения"
+author = "Серия go-textbook-v2"
+license = "own"
+invert_dark = true
+
+["saga-choreography-vs-orchestration.svg"]
+# Техническая SVG-схема Тома 3 (1040×460, 6.4 КБ)
+caption = "Сравнение децентрализованной хореографии (связь через события) и оркестратора Saga (step08.RunOrderSaga) с обратной компенсацией"
+alt = "Сравнение паттернов Saga: хореография, оркестрация и последовательность LIFO-компенсаций"
+author = "Серия go-textbook-v2"
+license = "own"
+invert_dark = true
+
+["temporal-durable-replay-history.svg"]
+# Техническая SVG-схема Тома 3 (1040×460, 5.8 КБ)
+caption = "Механика Replay в Temporal: сопоставление команд кода workflow с журналом HistoryEvent и подстановка сохранённых результатов завершённых активностей"
+alt = "Схема работы Event History и детерминированного Replay в Temporal при сбое воркера"
+author = "Серия go-textbook-v2"
+license = "own"
+invert_dark = true
+
+["orderstream-final-architecture.svg"]
+# Техническая SVG-схема Тома 3 (1040×460, 6.2 КБ)
+caption = "Финальная сквозная схема OrderStream в project/final/orderstream.go: путь команды записи и путь проекции чтения"
+alt = "Полная сквозная архитектура проекта OrderStream в project/final"
+author = "Серия go-textbook-v2"
+license = "own"
+invert_dark = true
+
+["leslie-lamport-distributed.webp"]
+# Commons: File:Leslie Lamport September 2006.jpg; лицензия там: CC BY-SA 2.5 si
+caption = "Лесли Лэмпорт — автор логических часов и протокола Paxos, заложивший фундамент согласованности и оркестрации распределённых процессов"
+alt = "Портрет Лесли Лэмпорта"
+author = "Andrej Bauer"
+license = "CC BY-SA 2.5"
+license_url = "https://creativecommons.org/licenses/by-sa/2.5/si/deed.en"
+source = "https://commons.wikimedia.org/wiki/File:Leslie_Lamport_September_2006.jpg"
+modified = "WebP (качество 80)"
+
+["datacenter-server-racks.webp"]
+# Commons: File:Racks Amravati Data Center.jpg; лицензия там: CC BY-SA 4.0
+caption = "Серверные стойки современного дата-центра — среда эксплуатации продакшен-систем, к которой ведёт переход к Тому 4"
+alt = "Ряды серверных стоек в дата-центре"
+author = "PiDatacenters"
+license = "CC BY-SA 4.0"
+license_url = "https://creativecommons.org/licenses/by-sa/4.0"
+source = "https://commons.wikimedia.org/wiki/File:Racks_Amravati_Data_Center.jpg"
+modified = "уменьшено до 1600 px по длинной стороне, WebP (качество 60)"

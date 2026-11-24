@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="460" viewBox="0 0 1040 460">
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#e2e8f0" stroke-width="0.7"/>
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#1e293b"/>
+    </marker>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#0369a1"/>
+    </marker>
+    <marker id="arrowOrange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#c2410c"/>
+    </marker>
+  </defs>
+  <style>
+    .bg { fill: #fcfaf5; }
+    .frame { fill: none; stroke: #1e293b; stroke-width: 2; }
+    .box { fill: #ffffff; stroke: #1e293b; stroke-width: 1.8; }
+    .box-accent { fill: #f0f9ff; stroke: #0369a1; stroke-width: 2; }
+    .box-warm { fill: #fff7ed; stroke: #c2410c; stroke-width: 2; }
+    .box-dark { fill: #f1f5f9; stroke: #334155; stroke-width: 1.8; }
+    .line { fill: none; stroke: #1e293b; stroke-width: 2; }
+    .line-blue { fill: none; stroke: #0369a1; stroke-width: 2.2; }
+    .line-orange { fill: none; stroke: #c2410c; stroke-width: 2.2; }
+    .line-dash { fill: none; stroke: #64748b; stroke-width: 1.6; stroke-dasharray: 6 4; }
+    .h1 { font-family: "JetBrains Mono", "Fira Code", monospace; font-size: 18px; font-weight: 700; fill: #0f172a; }
+    .sub { font-family: "Inter", "IBM Plex Sans", sans-serif; font-size: 13px; fill: #334155; }
+    .mono { font-family: "JetBrains Mono", "Fira Code", monospace; font-size: 13px; fill: #0f172a; }
+    .mono-sm { font-family: "JetBrains Mono", "Fira Code", monospace; font-size: 11.5px; fill: #334155; }
+    .mono-bold { font-family: "JetBrains Mono", "Fira Code", monospace; font-size: 13.5px; font-weight: 700; fill: #0f172a; }
+    .mono-blue { font-family: "JetBrains Mono", "Fira Code", monospace; font-size: 13.5px; font-weight: 700; fill: #0369a1; }
+    .mono-orange { font-family: "JetBrains Mono", "Fira Code", monospace; font-size: 13.5px; font-weight: 700; fill: #c2410c; }
+    .label { font-family: "Inter", "IBM Plex Sans", sans-serif; font-size: 12.5px; fill: #475569; }
+  </style>
+  <rect width="1040" height="460" class="bg"/>
+  <rect x="16" y="16" width="1008" height="428" fill="url(#grid)"/>
+  <rect x="16" y="16" width="1008" height="428" class="frame"/>
+  <rect x="16" y="16" width="1008" height="58" fill="#f8fafc" stroke="#1e293b" stroke-width="1.6"/>
+  <rect x="16" y="16" width="8" height="58" fill="#0369a1"/>
+  <text x="38" y="42" class="h1">NATS: CORE NATS (SUBJECT ROUTING) ПРОТИВ JETSTREAM</text>
+  <text x="38" y="63" class="sub">Сверхлёгкая доставка «огонь-и-забыл» в памяти против персистентных стримов на диске и Raft</text>
+
+  <rect x="42" y="102" width="465" height="318" rx="6" class="box"/>
+  <text x="274" y="132" text-anchor="middle" class="mono-blue">CORE NATS (AT-MOST-ONCE, В ПАМЯТИ)</text>
+  <rect x="66" y="154" width="416" height="92" rx="4" class="box-dark"/>
+  <text x="274" y="180" text-anchor="middle" class="mono-bold">Маршрутизация по субъектам (Sublist Trie)</text>
+  <text x="274" y="204" text-anchor="middle" class="mono-sm">orders.*.paid  ↔  orders.ru.paid</text>
+  <text x="274" y="226" text-anchor="middle" class="mono-sm">orders.&gt;       ↔  orders.ru.paid.v1</text>
+
+  <rect x="66" y="264" width="416" height="134" rx="4" class="box"/>
+  <text x="274" y="290" text-anchor="middle" class="mono-bold">Request-Reply поверх Inbox Multiplexer</text>
+  <text x="274" y="314" text-anchor="middle" class="label">Один ответственный _INBOX.* без открытия HTTP-портов.</text>
+  <text x="274" y="338" text-anchor="middle" class="mono-orange">Если подписчик офлайн или медленный —</text>
+  <text x="274" y="358" text-anchor="middle" class="label">сообщение отбрасывается (Slow Consumer Dropped).</text>
+
+  <rect x="535" y="102" width="463" height="318" rx="6" class="box-accent"/>
+  <text x="766" y="132" text-anchor="middle" class="mono-blue">NATS JETSTREAM (ПЕРСИСТЕНТНЫЙ СТРИМ)</text>
+  <rect x="560" y="154" width="412" height="92" rx="4" class="box"/>
+  <text x="766" y="180" text-anchor="middle" class="mono-bold">Stream ORDERS (Raft-репликация R=3)</text>
+  <text x="766" y="204" text-anchor="middle" class="label">Политики: Limits · Interest · WorkQueue</text>
+  <text x="766" y="226" text-anchor="middle" class="mono-sm">Дедупликация по окну Nats-Msg-Id</text>
+
+  <rect x="560" y="264" width="412" height="134" rx="4" class="box-dark"/>
+  <text x="766" y="290" text-anchor="middle" class="mono-bold">Pull Consumer + Ack / Nak / InProgress / Term</text>
+  <text x="766" y="314" text-anchor="middle" class="label">Консьюмер сам запрашивает батч Fetch(32)</text>
+  <text x="766" y="336" text-anchor="middle" class="label">под свой темп (встроенный backpressure).</text>
+  <text x="766" y="362" text-anchor="middle" class="mono-blue">Один бинарник на Go (~20 МБ), 0 JVM/Erlang</text>
+
+</svg>

@@ -1,0 +1,49 @@
+["cover-module-03-grpc-realtime.svg"]
+# Инженерная обложка MOD 03 Тома 3 (8 КБ)
+caption = "Инженерная карта Модуля 3: бинарный Protobuf, gRPC Streaming, потоки SSE и агрегация BFF (project/step03/)"
+alt = "Инженерный чертёж Модуля 3: Protobuf varint, четыре режима gRPC, SSE/WebSocket и паттерн BFF"
+author = "Серия go-textbook-v2"
+license = "own"
+invert_dark = true
+
+["protobuf-wire-format-vs-json.svg"]
+# Техническая SVG-схема Тома 3 (1040×460, 4.9 КБ)
+caption = "Побайтовое сравнение JSON-объекта и кодировки Protobuf: 1-байтный тег (field_number << 3 | wire_type), varint (LEB128) и префикс длины"
+alt = "Сравнение формата JSON и бинарного wire-формата Protocol Buffers по байтам"
+author = "Серия go-textbook-v2"
+license = "own"
+invert_dark = true
+
+["grpc-http2-four-streaming-modes.svg"]
+# Техническая SVG-схема Тома 3 (1040×460, 6.4 КБ)
+caption = "Сравнение Unary, Server Streaming, Client Streaming и Bidirectional Streaming в gRPC поверх HTTP/2"
+alt = "Диаграмма четырёх моделей взаимодействия gRPC: Unary, Server Streaming, Client Streaming и Bidirectional Streaming"
+author = "Серия go-textbook-v2"
+license = "own"
+invert_dark = true
+
+["realtime-ws-sse-longpoll.svg"]
+# Техническая SVG-схема Тома 3 (1040×460, 6.1 КБ)
+caption = "Сравнение сетевой модели Long Polling, Server-Sent Events (SSE) и WebSocket по трафику, дуплексу и переподключению"
+alt = "Сравнительная схема протоколов реального времени: Long Polling, SSE и WebSocket"
+author = "Серия go-textbook-v2"
+license = "own"
+invert_dark = true
+
+["api-gateway-and-bff-topology.svg"]
+# Техническая SVG-схема Тома 3 (1040×460, 6.4 КБ)
+caption = "Топология с API Gateway (маршрутизация и квоты) и специализированными BFF-сервисами, собирающими данные из заказов, платежей и доставки"
+alt = "Архитектурная схема API Gateway, Web BFF, Mobile BFF и внутренних микросервисов"
+author = "Серия go-textbook-v2"
+license = "own"
+invert_dark = true
+
+["telephone-switchboard-multiplexing.webp"]
+# Commons: File:Siemens & Halske telephone switchboard Elisa Telephone Museum.jpg; лицензия там: CC BY 4.0
+caption = "Телефонный коммутатор Siemens & Halske: переход от выделенных линий к мультиплексированию каналов предвосхитил HTTP/2 и gRPC"
+alt = "Исторический телефонный коммутатор Siemens & Halske"
+author = "Antti Leppänen"
+license = "CC BY 4.0"
+license_url = "https://creativecommons.org/licenses/by/4.0"
+source = "https://commons.wikimedia.org/wiki/File:Siemens_%26_Halske_telephone_switchboard_Elisa_Telephone_Museum.jpg"
+modified = "уменьшено до 1600 px по длинной стороне, WebP (качество 80)"

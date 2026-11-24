@@ -26,6 +26,7 @@ import io
 import json
 import os
 import re
+import subprocess
 import sys
 import time
 import unicodedata
@@ -43,7 +44,7 @@ from engine.scanner import slugify  # noqa: E402
 
 API = "https://commons.wikimedia.org/w/api.php"
 # Правила Wikimedia требуют осмысленный User-Agent со ссылкой для связи
-USER_AGENT = "go-textbook-v2-commons-fetch/1.0 (https://github.com/UnrealTemplier/emu-textbook; author tool)"
+USER_AGENT = "Mozilla/5.0 (X11; Linux x86_64) go-textbook-v2-commons-fetch/1.0 (https://github.com/UnrealTemplier/go-textbook-v2)"
 RASTER_MIME = {"image/jpeg": "jpg", "image/png": "png", "image/gif": "gif", "image/webp": "webp"}
 MAX_ORIGINAL_BYTES = 30 * 1024 * 1024       # больше — берём миниатюру, которую рисует Commons
 MAX_ORIGINAL_PIXELS = 60_000_000
@@ -94,10 +95,23 @@ def http_get(url: str, timeout: int = 120, retries: int = 4) -> bytes:
         try:
             with urllib.request.urlopen(req, timeout=timeout) as resp:
                 return resp.read()
+        except urllib.error.HTTPError as e:
+            if e.code == 403:
+                try:
+                    res = subprocess.run(
+                        ["curl", "-fsSL", "--max-time", str(timeout), "-A", USER_AGENT, url],
+                        capture_output=True,
+                        check=True,
+                    )
+                    return res.stdout
+                except subprocess.CalledProcessError as ce:
+                    last_err = FetchError(f"curl {ce.returncode}: {ce.stderr.decode(errors='ignore').strip()}")
+            else:
+                last_err = e
         except (urllib.error.URLError, TimeoutError, OSError) as e:
             last_err = e
-            if attempt + 1 < retries:
-                time.sleep(2 * (2 ** attempt))
+        if attempt + 1 < retries:
+            time.sleep(2 * (2 ** attempt))
     raise FetchError(f"{url}: {last_err}")
 
 

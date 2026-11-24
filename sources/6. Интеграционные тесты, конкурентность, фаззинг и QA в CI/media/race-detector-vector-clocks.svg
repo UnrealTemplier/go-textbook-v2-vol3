@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="460" viewBox="0 0 1040 460">
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#e2e8f0" stroke-width="0.7"/>
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#1e293b"/>
+    </marker>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#0369a1"/>
+    </marker>
+    <marker id="arrowOrange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#c2410c"/>
+    </marker>
+  </defs>
+  <style>
+    .bg { fill: #fcfaf5; }
+    .frame { fill: none; stroke: #1e293b; stroke-width: 2; }
+    .box { fill: #ffffff; stroke: #1e293b; stroke-width: 1.8; }
+    .box-accent { fill: #f0f9ff; stroke: #0369a1; stroke-width: 2; }
+    .box-warm { fill: #fff7ed; stroke: #c2410c; stroke-width: 2; }
+    .box-dark { fill: #f1f5f9; stroke: #334155; stroke-width: 1.8; }
+    .line { fill: none; stroke: #1e293b; stroke-width: 2; }
+    .line-blue { fill: none; stroke: #0369a1; stroke-width: 2.2; }
+    .line-orange { fill: none; stroke: #c2410c; stroke-width: 2.2; }
+    .line-dash { fill: none; stroke: #64748b; stroke-width: 1.6; stroke-dasharray: 6 4; }
+    .h1 { font-family: "JetBrains Mono", "Fira Code", monospace; font-size: 18px; font-weight: 700; fill: #0f172a; }
+    .sub { font-family: "Inter", "IBM Plex Sans", sans-serif; font-size: 13px; fill: #334155; }
+    .mono { font-family: "JetBrains Mono", "Fira Code", monospace; font-size: 13px; fill: #0f172a; }
+    .mono-sm { font-family: "JetBrains Mono", "Fira Code", monospace; font-size: 11.5px; fill: #334155; }
+    .mono-bold { font-family: "JetBrains Mono", "Fira Code", monospace; font-size: 13.5px; font-weight: 700; fill: #0f172a; }
+    .mono-blue { font-family: "JetBrains Mono", "Fira Code", monospace; font-size: 13.5px; font-weight: 700; fill: #0369a1; }
+    .mono-orange { font-family: "JetBrains Mono", "Fira Code", monospace; font-size: 13.5px; font-weight: 700; fill: #c2410c; }
+    .label { font-family: "Inter", "IBM Plex Sans", sans-serif; font-size: 12.5px; fill: #475569; }
+  </style>
+  <rect width="1040" height="460" class="bg"/>
+  <rect x="16" y="16" width="1008" height="428" fill="url(#grid)"/>
+  <rect x="16" y="16" width="1008" height="428" class="frame"/>
+  <rect x="16" y="16" width="1008" height="58" fill="#f8fafc" stroke="#1e293b" stroke-width="1.6"/>
+  <rect x="16" y="16" width="8" height="58" fill="#0369a1"/>
+  <text x="38" y="42" class="h1">ДЕТЕКТОР ГОНОК GO TEST -RACE И ВЕКТОРНЫЕ ЧАСЫ (THREADSANITIZER)</text>
+  <text x="38" y="63" class="sub">Почему гонка данных (Data Race) — это не только неверное число, но и разрыв структуры string/slice/map в памяти</text>
+
+  <rect x="42" y="102" width="465" height="318" rx="6" class="box-warm"/>
+  <text x="274" y="132" text-anchor="middle" class="mono-orange">БЕЗ СИНХРОНИЗАЦИИ → WARNING: DATA RACE</text>
+  <rect x="66" y="152" width="195" height="105" rx="4" class="box"/>
+  <text x="163" y="180" text-anchor="middle" class="mono-bold">Горутина G1</text>
+  <text x="163" y="204" text-anchor="middle" class="mono-sm">Write at 0x00c00018</text>
+  <text x="163" y="226" text-anchor="middle" class="label">orders["ord-1"] = v</text>
+
+  <rect x="285" y="152" width="195" height="105" rx="4" class="box"/>
+  <text x="382" y="180" text-anchor="middle" class="mono-bold">Горутина G2</text>
+  <text x="382" y="204" text-anchor="middle" class="mono-sm">Read at 0x00c00018</text>
+  <text x="382" y="226" text-anchor="middle" class="label">_ = orders["ord-1"]</text>
+
+  <rect x="66" y="274" width="414" height="122" rx="4" class="box"/>
+  <text x="273" y="302" text-anchor="middle" class="mono-orange">Shadow Memory (ThreadSanitizer)</text>
+  <text x="273" y="326" text-anchor="middle" class="label">Для каждых 8 байт хранит 4 теневых слова:</text>
+  <text x="273" y="346" text-anchor="middle" class="mono-sm">[TID, Epoch, Size, IsWrite]</text>
+  <text x="273" y="370" text-anchor="middle" class="label">Векторы часов несравнимы (нет Happens-Before) → отчёт</text>
+
+  <rect x="535" y="102" width="463" height="318" rx="6" class="box-accent"/>
+  <text x="766" y="132" text-anchor="middle" class="mono-blue">С МЬЮТЕКСОМ / КАНАЛОМ → HAPPENS-BEFORE</text>
+  <rect x="562" y="152" width="408" height="105" rx="4" class="box"/>
+  <text x="766" y="180" text-anchor="middle" class="mono-blue">G1: mu.Lock() → Write → mu.Unlock()</text>
+  <line x1="766" y1="194" x2="766" y2="220" class="line-blue" marker-end="url(#arrowBlue)"/>
+  <text x="766" y="240" text-anchor="middle" class="mono-blue">G2: mu.Lock() → Read → mu.Unlock()</text>
+
+  <rect x="562" y="274" width="408" height="122" rx="4" class="box-dark"/>
+  <text x="766" y="302" text-anchor="middle" class="mono-bold">Практические правила -race:</text>
+  <text x="766" y="326" text-anchor="middle" class="label">1. -race ловит гонку только в реально исполненной ветке.</text>
+  <text x="766" y="348" text-anchor="middle" class="label">2. Расход RAM в ~5–10× и CPU в ~2–5×: для CI, не в прод.</text>
+  <text x="766" y="370" text-anchor="middle" class="label">3. В тестах используйте барьер close(start) вместо time.Sleep.</text>
+
+</svg>

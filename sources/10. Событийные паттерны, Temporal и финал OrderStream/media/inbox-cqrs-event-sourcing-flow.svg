@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="460" viewBox="0 0 1040 460">
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#e2e8f0" stroke-width="0.7"/>
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#1e293b"/>
+    </marker>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#0369a1"/>
+    </marker>
+    <marker id="arrowOrange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#c2410c"/>
+    </marker>
+  </defs>
+  <style>
+    .bg { fill: #fcfaf5; }
+    .frame { fill: none; stroke: #1e293b; stroke-width: 2; }
+    .box { fill: #ffffff; stroke: #1e293b; stroke-width: 1.8; }
+    .box-accent { fill: #f0f9ff; stroke: #0369a1; stroke-width: 2; }
+    .box-warm { fill: #fff7ed; stroke: #c2410c; stroke-width: 2; }
+    .box-dark { fill: #f1f5f9; stroke: #334155; stroke-width: 1.8; }
+    .line { fill: none; stroke: #1e293b; stroke-width: 2; }
+    .line-blue { fill: none; stroke: #0369a1; stroke-width: 2.2; }
+    .line-orange { fill: none; stroke: #c2410c; stroke-width: 2.2; }
+    .line-dash { fill: none; stroke: #64748b; stroke-width: 1.6; stroke-dasharray: 6 4; }
+    .h1 { font-family: "JetBrains Mono", "Fira Code", monospace; font-size: 18px; font-weight: 700; fill: #0f172a; }
+    .sub { font-family: "Inter", "IBM Plex Sans", sans-serif; font-size: 13px; fill: #334155; }
+    .mono { font-family: "JetBrains Mono", "Fira Code", monospace; font-size: 13px; fill: #0f172a; }
+    .mono-sm { font-family: "JetBrains Mono", "Fira Code", monospace; font-size: 11.5px; fill: #334155; }
+    .mono-bold { font-family: "JetBrains Mono", "Fira Code", monospace; font-size: 13.5px; font-weight: 700; fill: #0f172a; }
+    .mono-blue { font-family: "JetBrains Mono", "Fira Code", monospace; font-size: 13.5px; font-weight: 700; fill: #0369a1; }
+    .mono-orange { font-family: "JetBrains Mono", "Fira Code", monospace; font-size: 13.5px; font-weight: 700; fill: #c2410c; }
+    .label { font-family: "Inter", "IBM Plex Sans", sans-serif; font-size: 12.5px; fill: #475569; }
+  </style>
+  <rect width="1040" height="460" class="bg"/>
+  <rect x="16" y="16" width="1008" height="428" fill="url(#grid)"/>
+  <rect x="16" y="16" width="1008" height="428" class="frame"/>
+  <rect x="16" y="16" width="1008" height="58" fill="#f8fafc" stroke="#1e293b" stroke-width="1.6"/>
+  <rect x="16" y="16" width="8" height="58" fill="#0369a1"/>
+  <text x="38" y="42" class="h1">INBOX, EVENT SOURCING И CQRS-ПРОЕКЦИЯ В ORDERSTREAM</text>
+  <text x="38" y="63" class="sub">Как из потока событий At-Least-Once строится идемпотентная витрина чтения с защитой от дублей и устаревших версий</text>
+
+  <rect x="42" y="128" width="215" height="190" rx="6" class="box-dark"/>
+  <text x="149" y="158" text-anchor="middle" class="mono-bold">1. Event Store</text>
+  <text x="149" y="186" text-anchor="middle" class="mono-sm">OrderCreated (v1)</text>
+  <text x="149" y="208" text-anchor="middle" class="mono-sm">OrderReserved (v2)</text>
+  <text x="149" y="230" text-anchor="middle" class="mono-sm">OrderPaid (v3)</text>
+  <text x="149" y="268" text-anchor="middle" class="label">Append-only + OCC</text>
+  <text x="149" y="286" text-anchor="middle" class="label">(aggregate_id, ver)</text>
+
+  <line x1="257" y1="223" x2="298" y2="223" class="line-blue" marker-end="url(#arrowBlue)"/>
+
+  <rect x="303" y="128" width="220" height="190" rx="6" class="box-accent"/>
+  <text x="413" y="158" text-anchor="middle" class="mono-blue">2. Commit Log</text>
+  <text x="413" y="186" text-anchor="middle" class="label">Доставка At-Least-Once:</text>
+  <text x="413" y="208" text-anchor="middle" class="label">сетевой повтор может</text>
+  <text x="413" y="228" text-anchor="middle" class="label">принести ev-101 дважды</text>
+  <text x="413" y="252" text-anchor="middle" class="label">или нарушить порядок</text>
+  <text x="413" y="274" text-anchor="middle" class="label">между партициями.</text>
+
+  <line x1="523" y1="223" x2="564" y2="223" class="line-blue" marker-end="url(#arrowBlue)"/>
+
+  <rect x="569" y="128" width="215" height="190" rx="6" class="box-warm"/>
+  <text x="676" y="158" text-anchor="middle" class="mono-orange">3. Inbox (step08)</text>
+  <text x="676" y="186" text-anchor="middle" class="mono-sm">INSERT inbox (event_id)</text>
+  <text x="676" y="208" text-anchor="middle" class="mono-sm">ON CONFLICT DO NOTHING</text>
+  <text x="676" y="242" text-anchor="middle" class="label">Отсекает дубли в одной</text>
+  <text x="676" y="262" text-anchor="middle" class="label">TX с обновлением</text>
+  <text x="676" y="282" text-anchor="middle" class="label">проекции чтения.</text>
+
+  <line x1="784" y1="223" x2="825" y2="223" class="line-blue" marker-end="url(#arrowBlue)"/>
+
+  <rect x="830" y="128" width="168" height="190" rx="6" class="box"/>
+  <text x="914" y="158" text-anchor="middle" class="mono-bold">4. CQRS View</text>
+  <text x="914" y="186" text-anchor="middle" class="mono-sm">OrderReadView</text>
+  <text x="914" y="212" text-anchor="middle" class="label">WHERE ver &lt; newVer</text>
+  <text x="914" y="242" text-anchor="middle" class="label">Быстрый GET + ETag</text>
+  <text x="914" y="264" text-anchor="middle" class="label">+ SSE Push клиенту</text>
+
+  <rect x="42" y="346" width="956" height="72" rx="4" class="box-dark"/>
+  <text x="520" y="374" text-anchor="middle" class="mono-bold">Read-Your-Own-Writes: передача min_version или мгновенное SSE-обновление скрывают eventual consistency</text>
+  <text x="520" y="396" text-anchor="middle" class="label">Снапшоты агрегата каждые K событий ускоряют пересборку состояния длинных историй без потери полноты.</text>
+
+</svg>

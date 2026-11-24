@@ -1,0 +1,40 @@
+["cover-module-09-apache-kafka.svg"]
+# Инженерная обложка MOD 09 Тома 3 (7 КБ)
+caption = "Инженерная карта Модуля 9: партиционированный журнал коммитов, page cache + sendfile, Debezium CDC и шаг project/step07/"
+alt = "Инженерный чертёж Модуля 9: партиции Kafka, Consumer Group rebalance, Log Compaction и Schema Registry"
+author = "Серия go-textbook-v2"
+license = "own"
+invert_dark = true
+
+["kafka-commit-log-consumer-groups.svg"]
+# Техническая SVG-схема Тома 3 (1040×460, 6.2 КБ)
+caption = "Топик Kafka из 3 партиций, хеширование ключа FNV-1a/Murmur2 и распределение партиций между участниками Consumer Group"
+alt = "Схема партиционированного Commit Log Kafka и распределения партиций между Consumer Groups"
+author = "Серия go-textbook-v2"
+license = "own"
+invert_dark = true
+
+["kafka-zero-copy-sendfile.svg"]
+# Техническая SVG-схема Тома 3 (1040×460, 5.8 КБ)
+caption = "Сравнение классического read()+write() (4 копирования и 4 смены контекста) с zero-copy sendfile(2) (DMA напрямую из Page Cache в NIC)"
+alt = "Сравнение классического пути read/write и zero-copy sendfile в Linux и Apache Kafka"
+author = "Серия go-textbook-v2"
+license = "own"
+invert_dark = true
+
+["kafka-log-compaction-tombstones.svg"]
+# Техническая SVG-схема Тома 3 (1040×460, 6.1 КБ)
+caption = "Работа Log Cleaner в Kafka (CompactPartition в project/step07): сжатие старых версий ключа и удаление записи после tombstone"
+alt = "Схема работы Log Compaction и записей-надгробий tombstone в Apache Kafka"
+author = "Серия go-textbook-v2"
+license = "own"
+invert_dark = true
+
+["telegraph-commit-log-tape.webp"]
+# Commons: File:NIE 1905 Telegraph - punctured tape.jpg; лицензия там: Public domain
+caption = "Телеграфная перфолента (1905) — неизменяемый последовательный журнал символов, прообраз append-only Commit Log в Kafka"
+alt = "Телеграфная перфолента с последовательной записью сообщений"
+author = "“Telegraph,” The New International Encyclopædia, v. 19, 1905, p. 95."
+license = "PD"
+source = "https://commons.wikimedia.org/wiki/File:NIE_1905_Telegraph_-_punctured_tape.jpg"
+modified = "WebP (качество 80)"

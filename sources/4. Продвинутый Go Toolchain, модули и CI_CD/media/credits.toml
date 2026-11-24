@@ -1,0 +1,40 @@
+["cover-module-04-toolchain-ci.svg"]
+# Инженерная обложка MOD 04 Тома 3 (8 КБ)
+caption = "Инженерная карта Модуля 4: граф сборки cmd/go, выбор версий MVS, quality gates и релизный конвейер"
+alt = "Инженерный чертёж Модуля 4: архитектура Go Toolchain, алгоритм MVS, линтеры и CI/CD пайплайн"
+author = "Серия go-textbook-v2"
+license = "own"
+invert_dark = true
+
+["go-mvs-dependency-resolution.svg"]
+# Техническая SVG-схема Тома 3 (1040×460, 5.6 КБ)
+caption = "Сравнение выбора версий в MVS: итоговая версия пакета — максимум из явно запрошенных минимальных версий (v1.3.0 вместо v1.9.0)"
+alt = "Схема работы алгоритма Minimal Version Selection в системе модулей Go"
+author = "Серия go-textbook-v2"
+license = "own"
+invert_dark = true
+
+["cicd-quality-gates-goreleaser.svg"]
+# Техническая SVG-схема Тома 3 (1040×460, 6.4 КБ)
+caption = "Этапы CI/CD от локальных проверок до GoReleaser: кэширование GOCACHE/GOMODCACHE, линтинг, race detector и публикация артефактов"
+alt = "Схема CI/CD пайплайна Go с этапами форматирования, анализа, тестирования и GoReleaser"
+author = "Серия go-textbook-v2"
+license = "own"
+invert_dark = true
+
+["cross-compile-cgo-matrix.svg"]
+# Техническая SVG-схема Тома 3 (1040×460, 5.6 КБ)
+caption = "Сравнение чистой статической сборки CGO_ENABLED=0 (нативная кросс-компиляция) и CGO_ENABLED=1 (привязка к libc и C-тулчейну)"
+alt = "Сравнение кросс-компиляции Go с CGO_ENABLED=0 и CGO_ENABLED=1"
+author = "Серия go-textbook-v2"
+license = "own"
+invert_dark = true
+
+["thompson-ritchie-pdp11.webp"]
+# Commons: File:Ken Thompson and Dennis Ritchie--1973.jpg; лицензия там: Public domain
+caption = "Кен Томпсон и Деннис Ритчи у PDP-11 (1973): культура лаконичных утилит командной строки Unix сформировала дизайн go toolchain"
+alt = "Кен Томпсон и Деннис Ритчи за терминалом PDP-11"
+author = "Неизвестен"
+license = "PD"
+source = "https://commons.wikimedia.org/wiki/File:Ken_Thompson_and_Dennis_Ritchie--1973.jpg"
+modified = "WebP (качество 80)"
