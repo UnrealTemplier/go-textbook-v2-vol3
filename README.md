@@ -23,9 +23,13 @@
 
 В тексте тома встроены 220 диаграмм Mermaid и 55 иллюстраций в `sources/*/media/` (10 инженерных обложек разделов, 34 технических SVG-схемы и 11 фотографий с Wikimedia Commons, атрибутированных в `credits.toml`).
 
-## Сквозной проект тома (`project/`)
+## Сквозной проект тома (`project/`) и практика читателя
 
 `OrderStream` — событийная система обработки заказов (`project/step01/`..`project/step08/`, `project/final/` с точкой входа `project/final/cmd/orderstream/main.go`), контракт `project/api/openapi.yaml` (OpenAPI 3.1), схема `project/api/proto/orderstream/v1/orders.proto` (Protobuf v3 / gRPC), инфраструктура `project/docker-compose.yml` (PostgreSQL 17, RabbitMQ 4, NATS JetStream, Kafka KRaft, Temporal), а также `Makefile`, `Taskfile.yml` и `.golangci.yml`. Сквозные шаги написаны на стандартной библиотеке Go без внешних зависимостей, чтобы полный прогон тестов и фаззинга воспроизводимо выполнялся локально и в CI без Docker.
+
+Практика читателя строится по **двухрепозиторному стандарту**:
+- **Рабочая тетрадь `~/go-textbook-v2-practice-vol3/`** — единый Git-репозиторий с одним корневым `go.mod` (`module practice/vol3`), где каждый отдельный Go-пример, контракт, конфиг и упражнение живут в своей неизменяемой подпапке (`mXX/YY-slug/01-.../`, `ex01-.../`).
+- **Отдельный репозиторий проекта `~/orderstream/`** — самостоятельный Git-репозиторий (`module orderstream`), который читатель развивает ветками и релизными тегами от `v0.1.0-step01` до `v1.0.0`, сверяясь с эталонными снимками в `project/`.
 
 Запуск тестов проекта с детектором гонок:
 ```bash

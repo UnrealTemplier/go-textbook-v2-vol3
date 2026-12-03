@@ -1,7 +1,8 @@
 # Сквозной проект · Том 3 · `OrderStream`
 
 **Проект:** `OrderStream` — событийная система обработки заказов (промышленный HTTP-сервис, REST/OpenAPI, Protobuf/gRPC-транспорт, SSE и BFF, QA/Fuzz harness, Clean/Hexagonal Architecture, RabbitMQ/NATS-маршрутизация, партиционированный Commit Log в духе Kafka, Transactional Outbox/Inbox, CQRS, Event Sourcing и Durable Saga в духе Temporal).  
-**Целевая версия Go:** `Go 1.24` *(0 внешних зависимостей — все тесты проходят под `go test -race ./...` без запущенного Docker; рядом лежат реальные контракты `api/openapi.yaml`, `api/proto/orderstream/v1/orders.proto`, `Makefile`, `Taskfile.yml`, `.golangci.yml` и `docker-compose.yml`)*.
+**Целевая версия Go:** `Go 1.24` *(0 внешних зависимостей — все тесты проходят под `go test -race ./...` без запущенного Docker; рядом лежат реальные контракты `api/openapi.yaml`, `api/proto/orderstream/v1/orders.proto`, `Makefile`, `Taskfile.yml`, `.golangci.yml` и `docker-compose.yml`)*.  
+**Назначение этого каталога:** `project/` хранит **эталонные снимки** шагов (`step01/`..`step08/`, `final/`) для автоматических тестов CI и сверки. Свой собственный развивающийся проект читатель ведёт в отдельном Git-репозитории `~/orderstream/` (ветки и теги `v0.1.0-step01`..`v1.0.0`), а учебные примеры и упражнения — в тетради `~/go-textbook-v2-practice-vol3/`.
 
 ## Карта шагов
 
