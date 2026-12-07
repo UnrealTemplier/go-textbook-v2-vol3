@@ -3,10 +3,10 @@
 > Фундаментальный учебник по промышленной разработке бэкенда на Go: производственный `net/http` и middleware, REST API и OpenAPI 3.1, gRPC/Protobuf, GraphQL, WebSocket/SSE и API Gateway, продвинутый Go toolchain и CI/CD, архитектура тестирования, Testcontainers, фаззинг и бенчмарки, System Design, RabbitMQ, NATS, Apache Kafka, Transactional Outbox, CQRS/ES, Saga и Temporal.
 
 * **Серия:** `go-textbook-v2` (Том 3 из 7)
-* **Версия тома:** `0.9.0` (контент, сквозной проект и иллюстрации собраны и проверены; впереди Фактчек v5 → `1.0.0`)
+* **Версия:** `0.9.0` (контент, сквозной проект и иллюстрации собраны и проверены; впереди Фактчек v5 → `1.0.0`)
 * **Входные требования:** Пройдены Тома 1–2 (Go, первый HTTP-сервис, SQL и базы данных).
 * **Целевая версия Go:** `Go 1.24` (`go 1.24` в `project/go.mod`)
-* **Движок:** `html-textbook-engine` (100% Offline-First, сборка в `dist/` для `file:///` и GitHub Pages)
+* **Движок:** `html-textbook-engine` v1.19.0 (100% Offline-First, сборка в `dist/` для `file:///` и GitHub Pages)
 
 ## Структура тома (`sources/`) — 10 модулей, 148 статей (138 глав + 10 обзоров)
 
@@ -42,8 +42,8 @@ cd project && go vet ./... && go test -race -count=1 ./...
 python3 -m pip install -r requirements.txt
 python3 book/tools/check_style_vol3.py sources
 python3 -m engine.build --all --strict
-python3 -m engine.audit --strict --no-mermaid-runtime
-python3 -m engine.audit --strict --katex-runtime
+python3 -m engine.audit --strict --katex-runtime       # локально (нужен Firefox)
+python3 -m engine.audit --strict --no-mermaid-runtime  # базовый аудит (как в CI)
 ```
 
 Открыть локально: `xdg-open dist/index.html`.
